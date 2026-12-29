@@ -27,6 +27,16 @@ footer{text-align:center;padding:17px;background:#ead9e1;color:#755365;font-size
 .modal{display:none;position:fixed;inset:0;background:#211820b8;z-index:10;align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.box{width:min(520px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:17px;position:relative}.x{position:absolute;right:13px;top:8px;border:0;background:none;font-size:27px;color:var(--plum)}
 .detailimg{width:100%;height:220px;object-fit:contain;background:#f8eff2;border-radius:12px}.box h2{font:23px Georgia,serif;color:var(--plum);margin:10px 0 3px}.box label{display:block;font-size:13px;font-weight:650;margin:10px 0 4px}.box select,.box input,.box textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.box textarea{min-height:75px;resize:vertical}.note{font-size:12px;color:#887982;margin:7px 0}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{height:155px}.cardbody{padding:8px}.card h3{font-size:16px}.card p{font-size:12px;min-height:48px}.smallbtn{padding:7px 9px;font-size:12px}.wrap{padding:8px 9px 20px}}
+
+.favorite-heart{position:absolute;top:9px;right:9px;width:36px;height:36px;border:0;border-radius:50%;background:#ffffffed;color:#8b6577;font-size:23px;line-height:1;box-shadow:0 2px 8px #0002;z-index:2}
+.favorite-heart.active{color:#e34f83;background:#fff0f5}
+.photo{position:relative}
+.rating-line{display:flex;align-items:center;gap:2px;margin:5px 0 8px;color:#8a7b81;font-size:12px}
+.rating-stars{display:inline-flex;gap:1px}
+.rating-star{border:0;background:none;padding:0 1px;color:#d6cbd0;font-size:20px;line-height:1}
+.rating-star.selected{color:#f2ad35}
+.rating-hint{font-size:11px;margin-left:4px;color:#9a858e}
+
 </style>
 <style>
 /* Açılışta kısa süre görünen örgü ipi animasyonu */
@@ -94,7 +104,7 @@ footer{text-align:center;padding:17px;background:#ead9e1;color:#755365;font-size
 <main class="wrap" id="urunler">
 <h2 class="section-title">♡ Örgü Koleksiyonumuz ♡</h2>
 <div class="toolbar"><input class="search" id="search" placeholder="Ürün ara…"><div class="filters">
-<button class="filter active" data-filter="Tümü">Tümü</button><button class="filter" data-filter="Bebek örgüleri">Bebek</button><button class="filter" data-filter="Amigurumi">Amigurumi</button><button class="filter" data-filter="Çanta & aksesuar">Çanta & aksesuar</button></div></div>
+<button class="filter active" data-filter="Tümü">Tümü</button><button class="filter" data-filter="Bebek örgüleri">Bebek</button><button class="filter" data-filter="Amigurumi">Amigurumi</button><button class="filter" data-filter="Favoriler">♡ Favorilerim</button><button class="filter" data-filter="Çanta & aksesuar">Çanta & aksesuar</button></div></div>
 <div class="grid" id="grid">
 <article class="card" data-category="Bebek örgüleri" data-name="bej bebek hırkası"><div class="photo"><img src="bebek-hirkasi.jpg" alt="Bej bebek hırkası"></div><div class="cardbody"><h3>Bej Bebek Hırkası</h3><p>Miniklere yumuşacık el emeği tasarım.</p><div class="row"><span class="tag">Bebek örgüleri</span><span class="card-actions"><button class="smallbtn" data-product="Bej Bebek Hırkası" data-img="bebek-hirkasi.jpg" data-desc="Miniklere yumuşacık el emeği tasarım." data-cat="Bebek örgüleri">İncele</button><button class="smallbtn pricebtn" type="button" aria-expanded="false">Fiyat</button></span></div><button class="wa-reveal" type="button">WhatsApp</button></div></article>
 <article class="card" data-category="Amigurumi" data-name="pembe amigurumi bebek"><div class="photo"><img src="pembe-amigurumi-bebek.jpg" alt="Pembe amigurumi bebek"></div><div class="cardbody"><h3>Pembe Amigurumi Bebek</h3><p>Sevimli detaylarıyla örgü oyuncak.</p><div class="row"><span class="tag">Amigurumi</span><span class="card-actions"><button class="smallbtn" data-product="Pembe Amigurumi Bebek" data-img="pembe-amigurumi-bebek.jpg" data-desc="Sevimli detaylarıyla örgü oyuncak." data-cat="Amigurumi">İncele</button><button class="smallbtn pricebtn" type="button" aria-expanded="false">Fiyat</button></span></div><button class="wa-reveal" type="button">WhatsApp</button></div></article>
@@ -112,7 +122,7 @@ footer{text-align:center;padding:17px;background:#ead9e1;color:#755365;font-size
 <div class="modal" id="customModal"><div class="box"><button class="x" data-close>×</button><h2>Özel Sipariş Talebi 💗</h2><label>Ne örülmesini istersiniz?</label><input id="customItem" placeholder="Örn. Bebek battaniyesi"><label>Renk tercihi</label><input id="customColor" placeholder="Örn. Krem ve pudra pembe"><label>Detaylar</label><textarea id="customNote" placeholder="Boyut, model veya diğer istekleriniz…"></textarea><button class="primary" id="sendCustom">Talep Oluştur (Demo)</button><p class="note">Bu form şu an demo; bilgiler gönderilmez ve sipariş kaydı oluşturulmaz.</p></div></div>
 <script>
 const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),filters=[...document.querySelectorAll('.filter')];let active='Tümü',current='';
-function apply(){let q=search.value.toLocaleLowerCase('tr'),n=0;cards.forEach(c=>{let ok=(active==='Tümü'||c.dataset.category===active)&&c.dataset.name.toLocaleLowerCase('tr').includes(q);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
+function apply(){let q=search.value.toLocaleLowerCase('tr'),n=0;cards.forEach(c=>{let ok=(active==='Tümü'||(active==='Favoriler'?savedFavorites.has(c.dataset.name):c.dataset.category===active))&&c.dataset.name.toLocaleLowerCase('tr').includes(q);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
 filters.forEach(b=>b.onclick=()=>{active=b.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===b));apply()});search.oninput=apply;
 cards.forEach(card=>{
   const priceButton=card.querySelector('.pricebtn');
@@ -136,6 +146,60 @@ document.getElementById('custom').onclick=()=>cm.classList.add('show');
 document.getElementById('sendCustom').onclick=()=>{let item=document.getElementById('customItem').value.trim();if(!item){alert('Lütfen örülmesini istediğiniz modeli yazın.');return}alert('Demo: Özel sipariş talebiniz hazırlandı. Henüz gönderilmedi ve kaydedilmedi.');cm.classList.remove('show')};
 document.getElementById('wa').onclick=()=>alert('WhatsApp bağlantısı demo olarak hazır. Gerçek bağlantı için telefon numarası eklenecek.');
 [pm,cm].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+
+
+// Favoriler ve yıldız puanları cihazın tarayıcısında saklanır.
+const savedFavorites = new Set(JSON.parse(localStorage.getItem('melikeFavorites') || '[]'));
+const savedRatings = JSON.parse(localStorage.getItem('melikeRatings') || '{}');
+cards.forEach((card, index) => {
+  const key = card.dataset.name || String(index);
+  const photo = card.querySelector('.photo');
+  if (photo && !photo.querySelector('.favorite-heart')) {
+    const heart = document.createElement('button');
+    heart.className = 'favorite-heart' + (savedFavorites.has(key) ? ' active' : '');
+    heart.type = 'button';
+    heart.setAttribute('aria-label', 'Favorilere ekle');
+    heart.textContent = savedFavorites.has(key) ? '♥' : '♡';
+    heart.addEventListener('click', () => {
+      if (savedFavorites.has(key)) savedFavorites.delete(key);
+      else savedFavorites.add(key);
+      localStorage.setItem('melikeFavorites', JSON.stringify([...savedFavorites]));
+      const chosen = savedFavorites.has(key);
+      heart.classList.toggle('active', chosen);
+      heart.textContent = chosen ? '♥' : '♡';
+      heart.setAttribute('aria-label', chosen ? 'Favorilerden çıkar' : 'Favorilere ekle');
+      if (active === 'Favoriler') apply();
+    });
+    photo.appendChild(heart);
+  }
+  if (!card.querySelector('.rating-line')) {
+    const rating = document.createElement('div');
+    rating.className = 'rating-line';
+    const stars = document.createElement('span');
+    stars.className = 'rating-stars';
+    const currentRating = Number(savedRatings[key] || 0);
+    for (let n=1; n<=5; n++) {
+      const star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'rating-star' + (n <= currentRating ? ' selected' : '');
+      star.textContent = '★';
+      star.setAttribute('aria-label', n + ' yıldız ver');
+      star.addEventListener('click', () => {
+        savedRatings[key] = n;
+        localStorage.setItem('melikeRatings', JSON.stringify(savedRatings));
+        [...stars.children].forEach((el, i) => el.classList.toggle('selected', i < n));
+        hint.textContent = n + '/5 puanınız';
+      });
+      stars.appendChild(star);
+    }
+    const hint = document.createElement('span');
+    hint.className = 'rating-hint';
+    hint.textContent = currentRating ? currentRating + '/5 puanınız' : 'Puan ver';
+    rating.append(stars, hint);
+    const description = card.querySelector('.cardbody p');
+    if (description) description.insertAdjacentElement('afterend', rating);
+  }
+});
 
 // Sayfa her açıldığında en üstten başlasın; tarayıcının eski kaydırma konumunu geri yüklemesini engelle.
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
