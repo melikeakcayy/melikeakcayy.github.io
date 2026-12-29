@@ -136,4 +136,11 @@ document.getElementById('custom').onclick=()=>cm.classList.add('show');
 document.getElementById('sendCustom').onclick=()=>{let item=document.getElementById('customItem').value.trim();if(!item){alert('Lütfen örülmesini istediğiniz modeli yazın.');return}alert('Demo: Özel sipariş talebiniz hazırlandı. Henüz gönderilmedi ve kaydedilmedi.');cm.classList.remove('show')};
 document.getElementById('wa').onclick=()=>alert('WhatsApp bağlantısı demo olarak hazır. Gerçek bağlantı için telefon numarası eklenecek.');
 [pm,cm].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+
+// Sayfa her açıldığında en üstten başlasın; tarayıcının eski kaydırma konumunu geri yüklemesini engelle.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const resetPageTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+window.addEventListener('load', resetPageTop);
+window.addEventListener('pageshow', resetPageTop);
+
 </script></body></html>
