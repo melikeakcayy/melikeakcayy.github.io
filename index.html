@@ -37,6 +37,27 @@ footer{text-align:center;padding:17px;background:#ead9e1;color:#755365;font-size
 .rating-star.selected{color:#f2ad35}
 .rating-hint{font-size:11px;margin-left:4px;color:#9a858e}
 
+
+/* Mobilde ürün fotoğrafları kartın dışına taşmasın */
+.grid{align-items:start}
+.card{min-width:0;display:flex;flex-direction:column}
+.card .photo{position:relative;width:100%;height:190px!important;min-height:190px;max-height:190px;overflow:hidden;flex:0 0 190px}
+.card .photo img{display:block;width:100%;height:100%!important;max-height:100%;object-fit:contain;padding:5px}
+.cardbody{min-width:0;flex:1}
+.card .rating-line{min-height:27px;flex-wrap:nowrap}
+.card .row{align-items:center;flex-wrap:wrap}
+.card .card-actions{flex-shrink:0}
+@media(max-width:420px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card .photo{height:165px!important;min-height:165px;max-height:165px;flex-basis:165px}
+  .cardbody{padding:8px 7px 10px}
+  .card h3{font-size:15px}
+  .card .row{gap:4px}
+  .card .tag{font-size:10px;padding:4px 6px}
+  .card .smallbtn{padding:7px 9px;font-size:12px}
+  .rating-star{font-size:17px}
+}
+
 </style>
 <style>
 /* Açılışta kısa süre görünen örgü ipi animasyonu */
