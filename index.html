@@ -181,6 +181,19 @@ document.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{
   document.getElementById('detailWhatsApp').onclick=()=>alert('Demo: WhatsApp fiyat bilgisi bağlantısı. Gerçek numara eklendiğinde sohbet açılacak.');
   pm.classList.add('show');
 });
+cards.forEach(card=>{
+  const image=card.querySelector('.photo img');
+  const inspectButton=card.querySelector('[data-product]');
+  if(image && inspectButton){
+    image.addEventListener('click',()=>inspectButton.click());
+    image.setAttribute('role','button');
+    image.setAttribute('tabindex','0');
+    image.setAttribute('aria-label',(inspectButton.dataset.product || 'Ürün')+' detaylarını aç');
+    image.addEventListener('keydown',event=>{
+      if(event.key==='Enter' || event.key===' '){event.preventDefault();inspectButton.click();}
+    });
+  }
+});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{pm.classList.remove('show');cm.classList.remove('show')});
 document.getElementById('order').onclick=()=>alert('Demo: '+current+' için '+document.getElementById('color').value+' renk, '+document.getElementById('qty').value+' adet sipariş talebi hazırlandı. Gerçek sipariş ve ödeme alınmadı.');
 document.getElementById('custom').onclick=()=>cm.classList.add('show');
