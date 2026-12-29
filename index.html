@@ -1,67 +1,64 @@
-<!DOCTYPE html>
-<html lang="tr"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7e8ed">
-<title>Melike Akçay | Sevgiyle Örülenler</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6e5eb">
+<title>Melike Akçay | El Emeği Örgüler</title>
 <style>
-:root{--pink:#c7839d;--deep:#89566e;--cream:#fffaf5;--ink:#59464e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,Arial,sans-serif}
-header{text-align:center;padding:48px 18px 42px;background:linear-gradient(135deg,#f5dfe7,#eadff1 55%,#fff0e4);position:relative}
-header:before,header:after{content:"✿";position:absolute;color:#fff9;font-size:65px}
-header:before{left:7%;top:8px}header:after{right:8%;bottom:8px}
-.brand{font:clamp(34px,7vw,52px) Georgia,serif;color:var(--deep);margin:0}
-.tagline{font-size:17px;margin:10px 0}.welcome{display:inline-block;margin-top:20px;padding:12px 20px;border:1px solid #fff9;border-radius:24px;background:#ffffff75}
-nav{position:sticky;top:0;z-index:5;background:#fffdf9ed;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px}
-nav a{color:var(--deep);font-weight:700;text-decoration:none;padding:9px 13px;border-radius:20px}
-nav a:hover{background:#f7e8ed}.hero{text-align:center;padding:42px 18px 24px}
-.hero h2,.section-title{font-family:Georgia,serif;color:var(--deep);font-weight:500}
-.hero h2{font-size:clamp(27px,5vw,38px);margin:0 0 12px}.hero p{line-height:1.8;max-width:650px;margin:auto;color:#786b70}
-.decor{font-size:24px;margin-top:18px}.wrap{max-width:1100px;margin:auto;padding:20px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0 20px}
-.search{flex:1;min-width:190px;border:1px solid #ead6df;border-radius:24px;padding:12px 16px;font:inherit;background:white;color:var(--ink)}
-.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #e8d2dc;background:white;color:var(--deep);border-radius:22px;padding:9px 14px;font:inherit;cursor:pointer}
-.filter.active,.filter:hover{background:var(--deep);color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 7px 22px #79566b12;border:1px solid #f2e6e9;transition:transform .2s}
-.card:hover{transform:translateY(-4px)}.photo{height:245px;background:linear-gradient(135deg,#f7e8ed,#f3edf6);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:contain;padding:8px;cursor:zoom-in}
-.card-body{padding:14px 16px 18px;text-align:center}.card h3{margin:3px 0 7px;color:var(--deep);font:20px Georgia,serif}
-.card p{margin:0;color:#84777d;font-size:14px;line-height:1.5}.label{display:inline-block;margin-top:10px;background:#f8edf1;color:#98657b;border-radius:20px;padding:5px 10px;font-size:12px}
-.empty{display:none;text-align:center;padding:30px;color:#88757e}
-.about{margin:46px 0 28px;padding:34px 22px;text-align:center;border-radius:24px;background:linear-gradient(135deg,#f8e9ee,#f1eaf6)}
-.about h2{margin:0 0 10px;color:var(--deep);font:500 27px Georgia,serif}.about p{line-height:1.8;max-width:650px;margin:auto}
-.contact{text-align:center;padding:10px 18px 38px}.contact a{display:inline-block;margin:6px;padding:11px 18px;border-radius:24px;background:var(--deep);color:white;text-decoration:none;font-weight:700}
-footer{text-align:center;padding:24px;background:#ead8e1;color:#755365}
-.lightbox{display:none;position:fixed;inset:0;background:#241820e8;z-index:20;align-items:center;justify-content:center;padding:18px}
-.lightbox.open{display:flex}.lightbox img{max-width:95vw;max-height:88vh;object-fit:contain;background:white;border-radius:12px}
-.close{position:absolute;top:16px;right:20px;color:white;font-size:34px;cursor:pointer}
-@media(max-width:520px){.photo{height:220px}.wrap{padding:15px}}
+:root{--rose:#bd7893;--plum:#80536a;--cream:#fffaf7;--ink:#51434a;--line:#f0dfe5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
+header{padding:24px 14px 20px;text-align:center;background:linear-gradient(120deg,#f4dfe7,#eee5f4 60%,#fff0e4)}
+h1{font:clamp(30px,6vw,43px) Georgia,serif;color:var(--plum);margin:0}header p{margin:4px 0 10px}
+.pill{display:inline-block;padding:6px 13px;border-radius:20px;background:#ffffffa8;color:var(--plum);font-size:13px}
+nav{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;padding:8px;background:#fff;position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line)}
+nav a{padding:7px 11px;color:var(--plum);text-decoration:none;font-weight:650;border-radius:18px;font-size:13px}nav a:hover{background:#f8edf1}
+.hero{text-align:center;padding:20px 14px 12px}.hero h2{font:25px Georgia,serif;color:var(--plum);margin:0 0 5px}.hero p{margin:0 auto;max-width:620px;color:#786a70}
+.wrap{max-width:1050px;margin:auto;padding:10px 14px 24px}.section-title{text-align:center;color:var(--plum);font:23px Georgia,serif;margin:13px 0}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 13px}.search{flex:1;min-width:170px;padding:10px 13px;border:1px solid var(--line);border-radius:20px;font:inherit;background:white}
+.filters{display:flex;gap:6px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:18px;padding:7px 11px;background:white;color:var(--plum);font:inherit;font-size:13px}.filter.active{background:var(--plum);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #80536a0c}
+.photo{height:190px;background:#f7edf1;display:grid;place-items:center}.photo img{width:100%;height:100%;object-fit:contain;padding:5px;cursor:pointer}
+.cardbody{padding:10px 11px 12px}.card h3{font:18px Georgia,serif;color:var(--plum);margin:0 0 3px}.card p{font-size:13px;color:#786d72;margin:0 0 8px;min-height:38px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:5px}.tag{font-size:11px;color:#95667b;background:#f8edf1;border-radius:15px;padding:4px 8px}
+button{cursor:pointer}.smallbtn,.primary{border:0;border-radius:18px;padding:8px 12px;background:var(--plum);color:#fff;font:600 13px system-ui}.smallbtn:hover,.primary:hover{background:#674157}
+.empty{display:none;text-align:center;padding:20px}.panel{margin:22px 0 12px;padding:17px;border-radius:17px;background:linear-gradient(120deg,#f8e9ee,#f0eaf5);text-align:center}.panel h2{font:22px Georgia,serif;color:var(--plum);margin:0 0 5px}.panel p{margin:3px auto;max-width:650px}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.demo{background:#eee6ef;color:#704e68}
+footer{text-align:center;padding:17px;background:#ead9e1;color:#755365;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#211820b8;z-index:10;align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.box{width:min(520px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:17px;position:relative}.x{position:absolute;right:13px;top:8px;border:0;background:none;font-size:27px;color:var(--plum)}
+.detailimg{width:100%;height:220px;object-fit:contain;background:#f8eff2;border-radius:12px}.box h2{font:23px Georgia,serif;color:var(--plum);margin:10px 0 3px}.box label{display:block;font-size:13px;font-weight:650;margin:10px 0 4px}.box select,.box input,.box textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.box textarea{min-height:75px;resize:vertical}.note{font-size:12px;color:#887982;margin:7px 0}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{height:155px}.cardbody{padding:8px}.card h3{font-size:16px}.card p{font-size:12px;min-height:48px}.smallbtn{padding:7px 9px;font-size:12px}.wrap{padding:8px 9px 20px}}
 </style></head><body>
-<header><h1 class="brand">Melike Akçay</h1><p class="tagline">El Emeği Örgü Tasarımları</p>
-<div class="welcome">🌸 Sevgiyle örülen, güzellikle paylaşılan küçük mutluluklar 🌸</div></header>
-<nav><a href="#anasayfa">Ana Sayfa</a><a href="#modeller">Örgü Koleksiyonu</a><a href="#hakkimda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
-<section class="hero" id="anasayfa"><h2>Her İlmekte Biraz Sevgi</h2>
-<p>Evimizin sıcaklığında, emek emek ördüğümüz tasarımları burada bir araya getiriyoruz. Her modelin kendine ait küçük bir hikâyesi var. 💗</p>
-<div class="decor">🧶 🧸 🌷 🧺 🐰</div></section>
-<main class="wrap" id="modeller"><h2 class="section-title" style="text-align:center">♡ Örgü Koleksiyonumuz ♡</h2>
-<div class="toolbar"><input class="search" id="search" type="search" placeholder="Ürün ara… ör. hırka, çanta, amigurumi">
-<div class="filters"><button class="filter active" data-filter="Tümü">Tümü</button><button class="filter" data-filter="Bebek örgüleri">Bebek örgüleri</button><button class="filter" data-filter="Amigurumi">Amigurumi</button><button class="filter" data-filter="Çanta & aksesuar">Çanta & aksesuar</button></div></div>
+<header><h1>Melike Akçay</h1><p>El Emeği Örgü Tasarımları</p><span class="pill">🌸 Sevgiyle örülen küçük mutluluklar 🌸</span></header>
+<nav><a href="#anasayfa">Ana Sayfa</a><a href="#urunler">Ürünler</a><a href="#ozelsiparis">Özel Sipariş</a><a href="#iletisim">İletişim</a></nav>
+<section class="hero" id="anasayfa"><h2>Her İlmekte Biraz Sevgi 🧶</h2><p>Evimizde emekle ördüğümüz modelleri keşfedin. Beğendiğiniz ürünü inceleyin, renk seçin ve demo sipariş talebinizi oluşturun.</p></section>
+<main class="wrap" id="urunler">
+<h2 class="section-title">♡ Örgü Koleksiyonumuz ♡</h2>
+<div class="toolbar"><input class="search" id="search" placeholder="Ürün ara…"><div class="filters">
+<button class="filter active" data-filter="Tümü">Tümü</button><button class="filter" data-filter="Bebek örgüleri">Bebek</button><button class="filter" data-filter="Amigurumi">Amigurumi</button><button class="filter" data-filter="Çanta & aksesuar">Çanta & aksesuar</button></div></div>
 <div class="grid" id="grid">
-<article class="card" data-category="Bebek örgüleri" data-name="bej bebek hırkası"><div class="photo"><img src="bebek-hirkasi.jpg" alt="Bej bebek hırkası" loading="lazy"></div><div class="card-body"><h3>Bej Bebek Hırkası</h3><p>Miniklere sevgiyle örülen yumuşacık tasarım.</p><span class="label">Bebek örgüleri</span></div></article>
-<article class="card" data-category="Amigurumi" data-name="pembe amigurumi bebek"><div class="photo"><img src="pembe-amigurumi-bebek.jpg" alt="Pembe amigurumi bebek" loading="lazy"></div><div class="card-body"><h3>Pembe Amigurumi Bebek</h3><p>Sevimli detaylarıyla el emeği örgü oyuncak.</p><span class="label">Amigurumi</span></div></article>
-<article class="card" data-category="Amigurumi" data-name="zürafa çıngırak"><div class="photo"><img src="zurafa-cingirak.jpg" alt="Zürafa çıngırak" loading="lazy"></div><div class="card-body"><h3>Zürafa Çıngırak</h3><p>Minik eller için tatlı bir örgü arkadaşı.</p><span class="label">Amigurumi</span></div></article>
-<article class="card" data-category="Çanta & aksesuar" data-name="baykuş örgü çanta"><div class="photo"><img src="baykus-orgu-canta.jpg" alt="Baykuş örgü çanta" loading="lazy"></div><div class="card-body"><h3>Baykuş Örgü Çanta</h3><p>Günlük kullanıma neşeli, özgün bir dokunuş.</p><span class="label">Çanta & aksesuar</span></div></article>
-<article class="card" data-category="Amigurumi" data-name="yeşil kazaklı bebek"><div class="photo"><img src="yesil-kazakli-bebek.jpg" alt="Yeşil kazaklı amigurumi bebek" loading="lazy"></div><div class="card-body"><h3>Yeşil Kazaklı Amigurumi</h3><p>Özenle hazırlanmış sevimli örgü bebek.</p><span class="label">Amigurumi</span></div></article>
-</div><p class="empty" id="empty">Aradığınız ürün bulunamadı. 🌷</p>
-<section class="about" id="hakkimda"><h2>Bu Küçük Örgü Dünyasına Hoş Geldiniz</h2><p>Burada evde, sevgiyle ve sabırla ördüğümüz ürünleri paylaşıyoruz. Koleksiyonumuza yeni modeller eklendikçe bu sayfa da güzelleşmeye devam edecek. Her ilmekte emek, her üründe ayrı bir mutluluk var. 💕</p></section>
-</main><section class="contact" id="iletisim"><h2 class="section-title">Bize Ulaşın</h2><p>Yeni modellerimizi görmek için Instagram sayfamıza uğrayın. 🌸</p><a href="https://www.instagram.com/melike.4999/" target="_blank" rel="noopener">Instagram'a Git</a></section>
-<footer>© 2026 Melike Akçay · Sevgiyle örülen tasarımlar 🧶</footer>
-<div class="lightbox" id="lightbox"><span class="close" id="close">×</span><img id="large" alt="Büyütülmüş örgü ürünü"></div>
+<article class="card" data-category="Bebek örgüleri" data-name="bej bebek hırkası"><div class="photo"><img src="bebek-hirkasi.jpg" alt="Bej bebek hırkası"></div><div class="cardbody"><h3>Bej Bebek Hırkası</h3><p>Miniklere yumuşacık el emeği tasarım.</p><div class="row"><span class="tag">Bebek örgüleri</span><button class="smallbtn" data-product="Bej Bebek Hırkası" data-img="bebek-hirkasi.jpg" data-desc="Miniklere yumuşacık el emeği tasarım." data-cat="Bebek örgüleri">İncele</button></div></div></article>
+<article class="card" data-category="Amigurumi" data-name="pembe amigurumi bebek"><div class="photo"><img src="pembe-amigurumi-bebek.jpg" alt="Pembe amigurumi bebek"></div><div class="cardbody"><h3>Pembe Amigurumi Bebek</h3><p>Sevimli detaylarıyla örgü oyuncak.</p><div class="row"><span class="tag">Amigurumi</span><button class="smallbtn" data-product="Pembe Amigurumi Bebek" data-img="pembe-amigurumi-bebek.jpg" data-desc="Sevimli detaylarıyla örgü oyuncak." data-cat="Amigurumi">İncele</button></div></div></article>
+<article class="card" data-category="Amigurumi" data-name="zürafa çıngırak"><div class="photo"><img src="zurafa-cingirak.jpg" alt="Zürafa çıngırak"></div><div class="cardbody"><h3>Zürafa Çıngırak</h3><p>Minik ellere sevimli bir arkadaş.</p><div class="row"><span class="tag">Amigurumi</span><button class="smallbtn" data-product="Zürafa Çıngırak" data-img="zurafa-cingirak.jpg" data-desc="Minik ellere sevimli bir arkadaş." data-cat="Amigurumi">İncele</button></div></div></article>
+<article class="card" data-category="Çanta & aksesuar" data-name="baykuş örgü çanta"><div class="photo"><img src="baykus-orgu-canta.jpg" alt="Baykuş örgü çanta"></div><div class="cardbody"><h3>Baykuş Örgü Çanta</h3><p>Günlük kullanıma neşeli bir dokunuş.</p><div class="row"><span class="tag">Çanta & aksesuar</span><button class="smallbtn" data-product="Baykuş Örgü Çanta" data-img="baykus-orgu-canta.jpg" data-desc="Günlük kullanıma neşeli bir dokunuş." data-cat="Çanta & aksesuar">İncele</button></div></div></article>
+<article class="card" data-category="Amigurumi" data-name="yeşil kazaklı bebek"><div class="photo"><img src="yesil-kazakli-bebek.jpg" alt="Yeşil kazaklı amigurumi"></div><div class="cardbody"><h3>Yeşil Kazaklı Amigurumi</h3><p>Özenle hazırlanmış sevimli örgü bebek.</p><div class="row"><span class="tag">Amigurumi</span><button class="smallbtn" data-product="Yeşil Kazaklı Amigurumi" data-img="yesil-kazakli-bebek.jpg" data-desc="Özenle hazırlanmış sevimli örgü bebek." data-cat="Amigurumi">İncele</button></div></div></article>
+</div><p class="empty" id="empty">Bu aramayla ürün bulunamadı. 🌷</p>
+<section class="panel" id="ozelsiparis"><h2>İstediğiniz Modeli Birlikte Tasarlayalım 💌</h2><p>Rengini veya modelini hayal edin; özel sipariş talebinizi demo olarak oluşturun.</p><div class="actions"><button class="primary" id="custom">Özel Sipariş Oluştur</button></div></section>
+<section class="panel" id="iletisim"><h2>Bizimle İletişime Geçin</h2><p>Instagram ve WhatsApp düğmeleri şimdilik demo olarak hazırlanmıştır.</p><div class="actions"><a class="primary" style="text-decoration:none" href="https://www.instagram.com/melike.4999/" target="_blank">Instagram</a><button class="primary demo" id="wa">WhatsApp (Demo)</button></div></section>
+</main><footer>© 2026 Melike Akçay · Sevgiyle örülen tasarımlar 🧶</footer>
+<div class="modal" id="productModal"><div class="box"><button class="x" data-close>×</button><img class="detailimg" id="detailimg" alt=""><h2 id="detailtitle"></h2><p id="detaildesc"></p><p class="note">Fiyat ve stok bilgisi demo aşamasındadır. Sipariş talebiniz gerçek ödeme oluşturmaz.</p>
+<label>Renk tercihi</label><select id="color"><option>Fotoğraftaki renk</option><option>Pembe</option><option>Krem</option><option>Lila</option><option>Yeşil</option><option>Özel renk isteğim var</option></select>
+<label>Adet</label><select id="qty"><option>1</option><option>2</option><option>3</option></select>
+<button class="primary" id="order">Sipariş Talebi Oluştur (Demo)</button></div></div>
+<div class="modal" id="customModal"><div class="box"><button class="x" data-close>×</button><h2>Özel Sipariş Talebi 💗</h2><label>Ne örülmesini istersiniz?</label><input id="customItem" placeholder="Örn. Bebek battaniyesi"><label>Renk tercihi</label><input id="customColor" placeholder="Örn. Krem ve pudra pembe"><label>Detaylar</label><textarea id="customNote" placeholder="Boyut, model veya diğer istekleriniz…"></textarea><button class="primary" id="sendCustom">Talep Oluştur (Demo)</button><p class="note">Bu form şu an demo; bilgiler gönderilmez ve sipariş kaydı oluşturulmaz.</p></div></div>
 <script>
-const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),buttons=[...document.querySelectorAll('.filter')];let active='Tümü';
-function apply(){const q=search.value.toLocaleLowerCase('tr');let count=0;cards.forEach(c=>{const ok=(active==='Tümü'||c.dataset.category===active)&&c.dataset.name.toLocaleLowerCase('tr').includes(q);c.style.display=ok?'':'none';if(ok)count++});document.getElementById('empty').style.display=count?'none':'block'}
-buttons.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;buttons.forEach(x=>x.classList.toggle('active',x===b));apply()}));search.addEventListener('input',apply);
-document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('large').src=img.src;document.getElementById('lightbox').classList.add('open')}));
-function closeBox(){document.getElementById('lightbox').classList.remove('open')}document.getElementById('close').addEventListener('click',closeBox);document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeBox()});
+const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),filters=[...document.querySelectorAll('.filter')];let active='Tümü',current='';
+function apply(){let q=search.value.toLocaleLowerCase('tr'),n=0;cards.forEach(c=>{let ok=(active==='Tümü'||c.dataset.category===active)&&c.dataset.name.toLocaleLowerCase('tr').includes(q);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
+filters.forEach(b=>b.onclick=()=>{active=b.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===b));apply()});search.oninput=apply;
+const pm=document.getElementById('productModal'),cm=document.getElementById('customModal');document.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{current=b.dataset.product;document.getElementById('detailtitle').textContent=current;document.getElementById('detaildesc').textContent=b.dataset.desc;document.getElementById('detailimg').src=b.dataset.img;pm.classList.add('show')});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{pm.classList.remove('show');cm.classList.remove('show')});
+document.getElementById('order').onclick=()=>alert('Demo: '+current+' için '+document.getElementById('color').value+' renk, '+document.getElementById('qty').value+' adet sipariş talebi hazırlandı. Gerçek sipariş ve ödeme alınmadı.');
+document.getElementById('custom').onclick=()=>cm.classList.add('show');
+document.getElementById('sendCustom').onclick=()=>{let item=document.getElementById('customItem').value.trim();if(!item){alert('Lütfen örülmesini istediğiniz modeli yazın.');return}alert('Demo: Özel sipariş talebiniz hazırlandı. Henüz gönderilmedi ve kaydedilmedi.');cm.classList.remove('show')};
+document.getElementById('wa').onclick=()=>alert('WhatsApp bağlantısı demo olarak hazır. Gerçek bağlantı için telefon numarası eklenecek.');
+[pm,cm].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
 </script></body></html>
