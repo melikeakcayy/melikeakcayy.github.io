@@ -24,8 +24,8 @@ button{cursor:pointer}.smallbtn,.primary{border:0;border-radius:18px;padding:8px
 .empty{display:none;text-align:center;padding:20px}.panel{margin:22px 0 12px;padding:17px;border-radius:17px;background:linear-gradient(120deg,#f8e9ee,#f0eaf5);text-align:center}.panel h2{font:22px Georgia,serif;color:var(--plum);margin:0 0 5px}.panel p{margin:3px auto;max-width:650px}
 .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.demo{background:#eee6ef;color:#704e68}
 footer{text-align:center;padding:17px;background:#ead9e1;color:#755365;font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:#211820b8;z-index:10;align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.box{width:min(520px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:17px;position:relative}.x{position:absolute;right:13px;top:8px;border:0;background:none;font-size:27px;color:var(--plum)}
-.detailimg{width:100%;height:220px;object-fit:contain;background:#f8eff2;border-radius:12px}.box h2{font:23px Georgia,serif;color:var(--plum);margin:10px 0 3px}.box label{display:block;font-size:13px;font-weight:650;margin:10px 0 4px}.box select,.box input,.box textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.box textarea{min-height:75px;resize:vertical}.note{font-size:12px;color:#887982;margin:7px 0}
+.modal{display:none;position:fixed;inset:0;background:#fffaf7;z-index:20;align-items:stretch;justify-content:center;padding:0}.modal.show{display:flex}.box{width:100%;max-width:760px;height:100%;max-height:100vh;overflow:auto;background:white;border-radius:0;padding:18px 16px 28px;position:relative}.x{position:absolute;right:13px;top:8px;border:0;background:none;font-size:27px;color:var(--plum)}
+.detailimg{width:100%;height:min(48vh,390px);object-fit:contain;background:#f8eff2;border-radius:15px}.box h2{font:23px Georgia,serif;color:var(--plum);margin:10px 0 3px}.box label{display:block;font-size:13px;font-weight:650;margin:10px 0 4px}.box select,.box input,.box textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.box textarea{min-height:75px;resize:vertical}.note{font-size:12px;color:#887982;margin:7px 0}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{height:155px}.cardbody{padding:8px}.card h3{font-size:16px}.card p{font-size:12px;min-height:48px}.smallbtn{padding:7px 9px;font-size:12px}.wrap{padding:8px 9px 20px}}
 
 .favorite-heart{position:absolute;top:9px;right:9px;width:36px;height:36px;border:0;border-radius:50%;background:#ffffffed;color:#8b6577;font-size:23px;line-height:1;box-shadow:0 2px 8px #0002;z-index:2}
@@ -136,7 +136,7 @@ footer{text-align:center;padding:17px;background:#ead9e1;color:#755365;font-size
 <section class="panel" id="ozelsiparis"><h2>İstediğiniz Modeli Birlikte Tasarlayalım 💌</h2><p>Rengini veya modelini hayal edin; özel sipariş talebinizi demo olarak oluşturun.</p><div class="actions"><button class="primary" id="custom">Özel Sipariş Oluştur</button></div></section>
 <section class="panel" id="iletisim"><h2>Bizimle İletişime Geçin</h2><p>Instagram ve WhatsApp düğmeleri şimdilik demo olarak hazırlanmıştır.</p><div class="actions"><a class="primary" style="text-decoration:none" href="https://www.instagram.com/melike.4999/" target="_blank">Instagram</a><button class="primary demo" id="wa">WhatsApp (Demo)</button></div></section>
 </main><footer>© 2026 Melike Akçay · Sevgiyle örülen tasarımlar 🧶</footer>
-<div class="modal" id="productModal"><div class="box"><button class="x" data-close>×</button><img class="detailimg" id="detailimg" alt=""><h2 id="detailtitle"></h2><p id="detaildesc"></p><p class="note">Fiyat ve stok bilgisi demo aşamasındadır. Sipariş talebiniz gerçek ödeme oluşturmaz.</p>
+<div class="modal" id="productModal"><div class="box"><button class="x" data-close>×</button><img class="detailimg" id="detailimg" alt=""><h2 id="detailtitle"></h2><p id="detaildesc"></p><div class="actions" style="justify-content:flex-start"><button class="primary demo" id="detailFavorite" type="button">♡ Favorilere Ekle</button><span class="rating-stars" id="detailStars" aria-label="Ürün puanı"></span><span class="rating-hint" id="detailRatingText">Puan ver</span></div><p class="note">Fiyat ve stok bilgisi demo aşamasındadır. Sipariş talebiniz gerçek ödeme oluşturmaz.</p><button class="primary pricebtn" id="detailPrice" type="button">Fiyat</button><button class="wa-reveal" id="detailWhatsApp" type="button">WhatsApp</button>
 <label>Renk tercihi</label><select id="color"><option>Fotoğraftaki renk</option><option>Pembe</option><option>Krem</option><option>Lila</option><option>Yeşil</option><option>Özel renk isteğim var</option></select>
 <label>Adet</label><select id="qty"><option>1</option><option>2</option><option>3</option></select>
 <button class="primary" id="order">Sipariş Talebi Oluştur (Demo)</button></div></div>
@@ -160,7 +160,27 @@ cards.forEach(card=>{
   }
 });
 
-const pm=document.getElementById('productModal'),cm=document.getElementById('customModal');document.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{current=b.dataset.product;document.getElementById('detailtitle').textContent=current;document.getElementById('detaildesc').textContent=b.dataset.desc;document.getElementById('detailimg').src=b.dataset.img;pm.classList.add('show')});
+const pm=document.getElementById('productModal'),cm=document.getElementById('customModal');
+document.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{
+  current=b.dataset.product;
+  document.getElementById('detailtitle').textContent=current;
+  document.getElementById('detaildesc').textContent=b.dataset.desc;
+  document.getElementById('detailimg').src=b.dataset.img;
+  const productCard=b.closest('.card'), key=productCard.dataset.name;
+  const fav=document.getElementById('detailFavorite');
+  const syncFav=()=>{const yes=savedFavorites.has(key);fav.textContent=yes?'♥ Favorilerden Çıkar':'♡ Favorilere Ekle';fav.classList.toggle('active',yes)};
+  syncFav();
+  fav.onclick=()=>{if(savedFavorites.has(key))savedFavorites.delete(key);else savedFavorites.add(key);localStorage.setItem('melikeFavorites',JSON.stringify([...savedFavorites]));syncFav();const heart=productCard.querySelector('.favorite-heart');if(heart){const yes=savedFavorites.has(key);heart.textContent=yes?'♥':'♡';heart.classList.toggle('active',yes)}};
+  const starBox=document.getElementById('detailStars'), ratingText=document.getElementById('detailRatingText');
+  starBox.innerHTML='';
+  const paint=()=>{const score=Number(savedRatings[key]||0);[...starBox.children].forEach((el,i)=>el.classList.toggle('selected',i<score));ratingText.textContent=score?score+'/5 puanınız':'Puan ver'};
+  for(let n=1;n<=5;n++){const st=document.createElement('button');st.type='button';st.className='rating-star';st.textContent='★';st.onclick=()=>{savedRatings[key]=n;localStorage.setItem('melikeRatings',JSON.stringify(savedRatings));paint();const cardStars=productCard.querySelectorAll('.rating-star');cardStars.forEach((el,i)=>el.classList.toggle('selected',i<n));const hint=productCard.querySelector('.rating-hint');if(hint)hint.textContent=n+'/5 puanınız'};starBox.appendChild(st)}
+  paint();
+  document.getElementById('detailWhatsApp').classList.remove('show');
+  document.getElementById('detailPrice').onclick=()=>document.getElementById('detailWhatsApp').classList.toggle('show');
+  document.getElementById('detailWhatsApp').onclick=()=>alert('Demo: WhatsApp fiyat bilgisi bağlantısı. Gerçek numara eklendiğinde sohbet açılacak.');
+  pm.classList.add('show');
+});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{pm.classList.remove('show');cm.classList.remove('show')});
 document.getElementById('order').onclick=()=>alert('Demo: '+current+' için '+document.getElementById('color').value+' renk, '+document.getElementById('qty').value+' adet sipariş talebi hazırlandı. Gerçek sipariş ve ödeme alınmadı.');
 document.getElementById('custom').onclick=()=>cm.classList.add('show');
