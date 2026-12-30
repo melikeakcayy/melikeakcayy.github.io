@@ -74,6 +74,11 @@ footer{text-align:center;padding:17px;background:#ead9e1;color:#755365;font-size
 .cart-summary{margin-top:15px;padding:13px;border-radius:13px;background:#f8eff2}
 .cart-summary .primary{width:100%;margin-top:7px}
 .cart-empty{text-align:center;padding:22px;color:#887982}
+
+.custom-order .note{margin:4px 0 12px}
+#customModal input,#customModal select,#customModal textarea{width:100%;box-sizing:border-box;margin:5px 0 12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+#customModal textarea{min-height:92px;resize:vertical}
+#customModal label{display:block;margin-top:7px;font-weight:600;color:var(--plum)}
 </style>
 <style>
 /* Açılışta kısa süre görünen örgü ipi animasyonu */
@@ -161,7 +166,7 @@ footer{text-align:center;padding:17px;background:#ead9e1;color:#755365;font-size
 <label>Renk tercihi</label><select id="color"><option>Fotoğraftaki renk</option><option>Pembe</option><option>Krem</option><option>Lila</option><option>Yeşil</option><option>Özel renk isteğim var</option></select>
 <label>Adet</label><select id="qty"><option>1</option><option>2</option><option>3</option></select>
 <button class="primary cart-add" id="addToCart" type="button">🛒 Sepete Ekle</button><button class="primary" id="order">Sipariş Talebi Oluştur (Demo)</button></div></div>
-<div class="modal" id="customModal"><div class="box"><button class="x" data-close>×</button><h2>Özel Sipariş Talebi 💗</h2><label>Ne örülmesini istersiniz?</label><input id="customItem" placeholder="Örn. Bebek battaniyesi"><label>Renk tercihi</label><input id="customColor" placeholder="Örn. Krem ve pudra pembe"><label>Detaylar</label><textarea id="customNote" placeholder="Boyut, model veya diğer istekleriniz…"></textarea><button class="primary" id="sendCustom">Talep Oluştur (Demo)</button><p class="note">Bu form şu an demo; bilgiler gönderilmez ve sipariş kaydı oluşturulmaz.</p></div></div>
+<div class="modal" id="customModal"><div class="box"><button class="x" data-close>×</button><h2>Özel Siparişinizi Tasarlayın 💗</h2><p class="note">Hayalinizdeki örgüyü birkaç ayrıntıyla anlatın.</p><label>Ne örülmesini istersiniz?</label><input id="customItem" placeholder="Örn. Amigurumi bebek, battaniye, yelek"><label>Renk tercihi</label><input id="customColor" placeholder="Örn. Krem ve pudra pembe"><label>Ölçü veya yaş grubu</label><input id="customSize" placeholder="Örn. 1-2 yaş, 90 × 100 cm"><label>Kaç adet?</label><select id="customQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 veya daha fazla</option></select><label>Model ve diğer istekleriniz</label><textarea id="customNote" placeholder="Model, desen, teslimat için istediğiniz tarih veya diğer ayrıntılar…"></textarea><button class="primary" id="sendCustom">Talep Özeti Oluştur</button><p class="note">Bu aşamada talep özeti hazırlanır; mağazaya otomatik gönderim veya ödeme yapılmaz.</p></div></div>
 <div class="modal" id="cartModal"><div class="box cart-box"><button class="x" data-close>×</button><h2>🛍️ Alışveriş Sepetim</h2><p class="note">Beğendiğiniz el emeği ürünleri burada toplayabilirsiniz.</p><div id="cartItems"></div><div class="cart-summary"><strong id="cartSummary">Sepetiniz boş</strong><p class="note">Ürün fiyatları henüz belirlenmediği için toplam tutar gösterilmez. Fiyatı WhatsApp üzerinden sorabilirsiniz.</p><button class="primary" id="cartWhatsApp" type="button">Sipariş listesini hazırla</button></div></div></div>
 <script>
 const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),filters=[...document.querySelectorAll('.filter')];let active='Tümü',current='';
@@ -224,7 +229,16 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('order').onclick=()=>alert('Demo: '+current+' için '+document.getElementById('color').value+' renk, '+document.getElementById('qty').value+' adet sipariş talebi hazırlandı. Gerçek sipariş ve ödeme alınmadı.');
 document.getElementById('custom').onclick=()=>cm.classList.add('show');
-document.getElementById('sendCustom').onclick=()=>{let item=document.getElementById('customItem').value.trim();if(!item){alert('Lütfen örülmesini istediğiniz modeli yazın.');return}alert('Demo: Özel sipariş talebiniz hazırlandı. Henüz gönderilmedi ve kaydedilmedi.');cm.classList.remove('show')};
+document.getElementById('sendCustom').onclick=()=>{
+ const item=document.getElementById('customItem').value.trim();
+ if(!item){alert('Lütfen örülmesini istediğiniz modeli yazın.');return}
+ const color=document.getElementById('customColor').value.trim()||'Belirtilmedi';
+ const size=document.getElementById('customSize').value.trim()||'Belirtilmedi';
+ const qty=document.getElementById('customQty').value;
+ const note=document.getElementById('customNote').value.trim()||'Ek açıklama yok';
+ alert('ÖZEL SİPARİŞ TALEBİ ÖZETİ\\n\\nÜrün: '+item+'\\nRenk: '+color+'\\nÖlçü/yaş: '+size+'\\nAdet: '+qty+'\\nNot: '+note+'\\n\\nBu özet hazırlandı; henüz mağazaya gönderilmedi.');
+ cm.classList.remove('show')
+};
 document.getElementById('wa').onclick=()=>alert('WhatsApp bağlantısı demo olarak hazır. Gerçek bağlantı için telefon numarası eklenecek.');
 [pm,cm,document.getElementById('cartModal')].forEach(m=>{
   if(m) m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')});
