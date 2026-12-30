@@ -211,12 +211,19 @@ cards.forEach(card=>{
     });
   }
 });
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{pm.classList.remove('show');cm.classList.remove('show')});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{
+  pm.classList.remove('show');
+  cm.classList.remove('show');
+  const cartModal=document.getElementById('cartModal');
+  if(cartModal) cartModal.classList.remove('show');
+});
 document.getElementById('order').onclick=()=>alert('Demo: '+current+' için '+document.getElementById('color').value+' renk, '+document.getElementById('qty').value+' adet sipariş talebi hazırlandı. Gerçek sipariş ve ödeme alınmadı.');
 document.getElementById('custom').onclick=()=>cm.classList.add('show');
 document.getElementById('sendCustom').onclick=()=>{let item=document.getElementById('customItem').value.trim();if(!item){alert('Lütfen örülmesini istediğiniz modeli yazın.');return}alert('Demo: Özel sipariş talebiniz hazırlandı. Henüz gönderilmedi ve kaydedilmedi.');cm.classList.remove('show')};
 document.getElementById('wa').onclick=()=>alert('WhatsApp bağlantısı demo olarak hazır. Gerçek bağlantı için telefon numarası eklenecek.');
-[pm,cm].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+[pm,cm,document.getElementById('cartModal')].forEach(m=>{
+  if(m) m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')});
+});
 
 
 // Favoriler ve yıldız puanları cihazın tarayıcısında saklanır.
